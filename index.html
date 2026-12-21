@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore Hotel Lucia's reservation snapshot with interactive booking, revenue and room insights.">
+<meta name="theme-color" content="#f7f3ec"><title>Hotel Lucia — Reservation insights</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+ <a href="#overview" class="brand"><span class="sun" aria-hidden="true">✳</span><span>hotel lucia<small>RESERVATION INSIGHTS</small></span></a>
+ <div class="nav-label">YOUR WORKSPACE</div>
+ <nav aria-label="Main navigation"><a class="nav-item active" href="#overview"><span aria-hidden="true">▦</span> Overview</a><a class="nav-item" href="#reservations"><span aria-hidden="true">▤</span> Reservations</a><a class="nav-item" href="#about"><span aria-hidden="true">ⓘ</span> About the data</a></nav>
+ <div class="sidebar-note"><span class="note-star" aria-hidden="true">✺</span><h3>A little perspective.</h3><p>Every booking tells a story. Find the patterns behind your next great stay.</p></div>
+ <div class="sidebar-bottom">HOTEL LUCIA<span>October 2026 file · USD</span></div>
+</aside>
+<main>
+ <header class="topbar"><span>Hotel performance <span class="slash">/</span> <strong>Reservations</strong></span><span class="snapshot"><span></span> Fixed snapshot</span></header>
+ <section id="overview" class="page-intro"><div><div class="eyebrow">THE BIG PICTURE</div><h1>Reservation overview<span>.</span></h1><p>A closer look at your bookings, your guests, and what brings them here.</p></div><button id="export" class="button primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg> Export results</button></section>
+ <section class="filter-panel" aria-label="Filter reservations"><div class="filter-heading"><span>Make it your view</span><button class="text-button" id="reset">Reset filters</button></div><div class="filters">
+ <label>Date basis<select id="basis"><option value="arrival">Arrival date</option><option value="booked">Booking date</option><option value="departure">Departure date</option></select></label>
+ <label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label>
+ <label>Channel<select id="channel"><option value="">All channels</option></select></label>
+ <label>Booking source<select id="source"><option value="">All sources</option></select></label>
+ <label>Room type<select id="room"><option value="">All room types</option></select></label></div>
+ <div class="filter-bottom"><span id="range-caption"></span><div class="quick-dates"><button id="all-dates" class="chip selected">All dates</button><button id="october" class="chip">October 2026</button></div></div></section>
+ <div class="result-caption" id="results-count" role="status" aria-live="polite"></div>
+ <section class="kpi-grid" aria-label="Key metrics" id="metrics"></section>
+ <section class="chart-grid top-charts">
+ <article class="panel trend-panel"><div class="panel-header"><div><div class="eyebrow">THROUGH THE DAYS</div><h2 id="trend-title">Arrivals over time</h2></div><div class="segmented" aria-label="Chart measure"><button id="measure-bookings" class="selected" aria-pressed="true">Bookings</button><button id="measure-revenue" aria-pressed="false">Revenue</button></div></div><p class="chart-subtitle" id="trend-description">Reservations grouped by arrival date</p><div id="trend" class="trend-chart"></div></article>
+ <article class="panel source-panel"><div class="panel-header"><div><div class="eyebrow">WHERE THEY FIND YOU</div><h2>Booking sources</h2></div><span class="soft-badge" id="source-badge"></span></div><p class="chart-subtitle">Reservation share by source · top six</p><div id="sources" class="bar-list"></div><p class="small-note" id="source-note"></p></article>
+ </section>
+ <section class="chart-grid lower-charts">
+ <article class="panel"><div class="eyebrow">ROOM TO EXPLORE</div><h2>The room mix</h2><p class="chart-subtitle">Reservations by room type</p><div id="room-chart"></div></article>
+ <article class="panel"><div class="eyebrow">A MOMENT TO STAY</div><h2>Length of stay</h2><p class="chart-subtitle">How long guests book for</p><div id="stay-chart" class="column-chart"></div></article>
+ <article class="panel"><div class="eyebrow">THE WEEKLY RHYTHM</div><h2>Arrival days</h2><p class="chart-subtitle">Reservations by day of the week</p><div id="weekday-chart" class="column-chart"></div></article>
+ </section>
+ <section class="panel reservation-panel" id="reservations"><div class="panel-header table-heading"><div><div class="eyebrow">THE DETAILS BEHIND THE NUMBERS</div><h2>Explore reservations</h2></div><label class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search source, room or rate…" aria-label="Search reservation details"></label></div><p class="chart-subtitle">Search applies to this table and the CSV export. Charts follow the filters above.</p><div class="table-scroll"><table><thead><tr><th scope="col"><button data-sort="source">Source <span>↕</span></button></th><th scope="col"><button data-sort="room">Room type <span>↕</span></button></th><th scope="col"><button data-sort="arrival">Arrival <span>↕</span></button></th><th scope="col"><button data-sort="departure">Departure <span>↕</span></button></th><th scope="col" class="numeric"><button data-sort="nights">Nights <span>↕</span></button></th><th scope="col" class="numeric"><button data-sort="revenue">Revenue <span>↕</span></button></th><th scope="col" class="numeric"><button data-sort="lead">Lead days <span>↕</span></button></th></tr></thead><tbody id="table-body"></tbody></table></div><div class="table-footer"><span id="table-caption" role="status" aria-live="polite"></span><div class="pagination"><button class="button" id="previous">Previous</button><span id="page-caption"></span><button class="button" id="next">Next</button></div></div></section>
+ <section class="about-panel" id="about"><div class="about-symbol" aria-hidden="true">ⓘ</div><div><h2>A note on this snapshot</h2><p id="snapshot-description"></p><details><summary>How the numbers are calculated</summary><div class="definitions"><p><strong>Reservations</strong> counts the reservation rows in your selection. All 733 supplied rows have Confirmed status.</p><p><strong>Reservation revenue</strong> sums the supplied Reservation_Revenue values in USD. It represents full reservation values, including nights outside a selected month; it is not revenue allocated to nights stayed.</p><p><strong>Room nights</strong> sums Nights × Rooms. <strong>Average stay</strong> averages Nights per reservation. <strong>Average lead time</strong> averages the supplied Booking_Lead_Time field in days.</p><p><strong>Date filters</strong> include both endpoints and filter whole reservations using your chosen date basis. October 2026 selects 1–31 October under that basis.</p><p><strong>Data limitations</strong> All supplied ADR values are zero, so ADR is not displayed. Available room inventory is absent, so occupancy and RevPAR cannot be calculated. This is a fixed snapshot with no automatic refresh. Reservation confirmation identifiers are omitted from the dashboard.</p></div></details></div></section>
+ <footer><span>hotel lucia <span class="footer-star" aria-hidden="true">✳</span> A clearer view of every stay.</span><span>Reservation insights · USD</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
